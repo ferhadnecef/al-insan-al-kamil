@@ -38,10 +38,11 @@ html[data-theme="glass"] body{
 button,input{font-family:inherit;color:inherit}
 
 .topbar{
-  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;
+  position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:8px;
   padding:10px 12px;background:var(--sur);border-bottom:1px solid var(--line);
-  direction:ltr;
+  direction:ltr;transition:transform .22s cubic-bezier(.16,1,.3,1);
 }
+.topbar.hidden{transform:translateY(-105%)}
 html[data-theme="glass"] .topbar,
 html[data-theme="glass"] .resume-card,
 html[data-theme="glass"] .settings-drawer,
@@ -59,7 +60,7 @@ html[data-theme="glass"] .sheet{
 .top-chap{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-auth{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 
-.wrap{max-width:var(--maxw);margin:0 auto;padding:12px var(--pad) 56px;transition:padding .18s}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:74px var(--pad) 56px;transition:padding .18s}
 
 .resume-card{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -230,7 +231,7 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
   <button class="icon-btn" id="btnSettings" aria-label="الإعدادات">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
   </button>
@@ -555,8 +556,30 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
   }
 
   let scrollTimer = null;
+  let lastScrollY = window.scrollY || 0;
+  let touchStartY = 0;
+  window.addEventListener("touchstart", e => {
+    if(e.touches && e.touches.length === 1) touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  window.addEventListener("touchmove", e => {
+    if(!e.touches || e.touches.length !== 1) return;
+    const dy = e.touches[0].clientY - touchStartY;
+    if(dy > 18){
+      $("topbar").classList.remove("hidden");
+    }
+  }, { passive: true });
   window.addEventListener("scroll", () => {
-    $("btnTop").classList.toggle("show", (window.scrollY || 0) > 420);
+    const curY = window.scrollY || 0;
+    const diff = curY - lastScrollY;
+    if(curY <= 40){
+      $("topbar").classList.remove("hidden");
+    } else if(diff > 14){
+      $("topbar").classList.add("hidden");
+    } else if(diff < -8){
+      $("topbar").classList.remove("hidden");
+    }
+    lastScrollY = curY;
+    $("btnTop").classList.toggle("show", curY > 420);
     if(scrollTimer) return;
     scrollTimer = setTimeout(() => {
       scrollTimer = null;
