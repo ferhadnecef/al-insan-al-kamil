@@ -90,6 +90,12 @@ html[data-theme="glass"] .sheet{
   margin:14px 0 12px;text-align:center;color:var(--ink);font-size:calc(var(--fs) * 1.12);line-height:1.5;
 }
 .reader-body p.mt{margin:0 0 14px;text-align:var(--align);text-justify:inter-word}
+.bayt{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;
+  margin:8px 0;padding:8px 12px;border-radius:14px;
+  background:var(--sur2);border-inline:2px solid var(--ac);text-align:center;
+}
+.bayt span{flex:1 1 42%;min-width:160px}
 .fn-box{
   margin:16px 0 8px;padding:12px 14px;border-radius:16px;
   background:var(--ac-soft);border:1px solid rgba(16,185,129,.28);
@@ -533,6 +539,9 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
         html += '<h3 class="rub">' + formatDisplayText(b.x, activeHighlight) + '</h3>';
       } else if(b.t === "p"){
         html += '<p class="mt">' + formatDisplayText(b.x, activeHighlight) + '</p>';
+      } else if(b.t === "b"){
+        html += '<div class="bayt"><span>' + formatDisplayText(b.a, activeHighlight) + '</span>' +
+                (b.b ? '<span>' + formatDisplayText(b.b, activeHighlight) + '</span>' : '') + '</div>';
       } else if(b.t === "fn"){
         html += '<div class="fn-box"><div class="fn-title">الحواشي</div>';
         for(const n of b.items){
@@ -626,7 +635,7 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
     for(let i = 0; i < pages.length; i++){
       const pg = pages[i];
       for(const b of pg.blocks){
-        const texts = b.t === "fn" ? b.items : [b.x];
+        const texts = b.t === "fn" ? b.items : (b.t === "b" ? [b.a + (b.b ? " " + b.b : "")] : [b.x]);
         for(const txt of texts){
           const nt = normAr(txt);
           const pos = nt.indexOf(nq);
