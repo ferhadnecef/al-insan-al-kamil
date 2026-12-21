@@ -10,7 +10,7 @@
   --ac:#10b981;--ac2:#34d399;--ac-soft:rgba(16,185,129,.14);
   --line:rgba(255,255,255,.10);--line-light:rgba(16,185,129,.18);
   --hl:#fde047;--hl-ink:#111827;
-  --fs:22px;--lh:1.95;--align:justify;--maxw:780px;
+  --fs:22px;--lh:1.95;--align:justify;--maxw:760px;--pad:16px;
   --font:"Amiri","Noto Naskh Arabic",Georgia,serif;
 }
 html[data-theme="auto"]{--line:var(--line-light)}
@@ -62,7 +62,7 @@ html[data-theme="glass"] .sheet{
 .top-auth{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 
 /* Main Content */
-.wrap{max-width:var(--maxw);margin:0 auto;padding:12px 16px 96px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:12px var(--pad) 96px;transition:padding .18s}
 
 /* Resume Card right under topbar */
 .resume-card{
@@ -85,11 +85,11 @@ html[data-theme="glass"] .sheet{
 .bismillah{text-align:center;color:var(--ac);font-size:calc(var(--fs) * 1.15);font-weight:700;margin:4px 0 12px}
 .page-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .page-badge{font-size:12px;font-weight:700;color:var(--ac2);background:var(--ac-soft);padding:3px 11px;border-radius:99px}
-.reader-body{font-size:var(--fs);line-height:var(--lh);text-align:var(--align);font-family:var(--font)}
+.reader-body{font-size:var(--fs);line-height:var(--lh);text-align:var(--align);text-justify:inter-word;font-family:var(--font)}
 .reader-body h3.rub{
   margin:14px 0 12px;text-align:center;color:var(--ink);font-size:calc(var(--fs) * 1.12);line-height:1.5;
 }
-.reader-body p.mt{margin:0 0 14px}
+.reader-body p.mt{margin:0 0 14px;text-align:var(--align);text-justify:inter-word}
 .fn-box{
   margin:16px 0 8px;padding:12px 14px;border-radius:16px;
   background:var(--ac-soft);border:1px solid rgba(16,185,129,.28);
@@ -341,9 +341,9 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
     <div class="sd-section">
       <div class="sd-row-head"><span>عرض النص</span></div>
       <div class="seg-bar">
-        <button class="seg-btn" data-width-val="620px">ضيّق</button>
-        <button class="seg-btn" data-width-val="780px">عادي</button>
-        <button class="seg-btn" data-width-val="960px">واسع</button>
+        <button class="seg-btn" data-width-val="narrow">ضيّق</button>
+        <button class="seg-btn" data-width-val="normal">عادي</button>
+        <button class="seg-btn" data-width-val="wide">واسع</button>
       </div>
     </div>
 
@@ -433,7 +433,13 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
   let fontKey = get("fontKey", "naskh");
   let align = get("align", "justify");
   let lh = get("lh", 1.95);
-  let maxw = get("maxw", "780px");
+  let maxw = get("widthKey", "normal");
+  if(!["narrow","normal","wide"].includes(maxw)) maxw = "normal";
+  const WIDTH_MAP = {
+    narrow: { maxw: "540px", pad: "32px" },
+    normal: { maxw: "760px", pad: "16px" },
+    wide: { maxw: "100%", pad: "6px" }
+  };
   let showTashkeel = get("tashkeel", true);
   let bookmarks = get("bookmarks", []);
   let lastRead = get("lastRead", { p: 0, label: pages[0] ? pages[0].label : "ص 1", title: "الإنسان الكامل" });
@@ -452,7 +458,9 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
     document.documentElement.style.setProperty("--fs", fs + "px");
     document.documentElement.style.setProperty("--align", align);
     document.documentElement.style.setProperty("--lh", lh);
-    document.documentElement.style.setProperty("--maxw", maxw);
+    const wCfg = WIDTH_MAP[maxw] || WIDTH_MAP.normal;
+    document.documentElement.style.setProperty("--maxw", wCfg.maxw);
+    document.documentElement.style.setProperty("--pad", wCfg.pad);
     document.documentElement.style.setProperty("--font", FONTS[fontKey] || FONTS.naskh);
     $("btnFsVal").textContent = fs;
     $("fsValLabel").textContent = "px " + fs;
@@ -688,7 +696,7 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
 
   document.querySelectorAll("[data-theme-val]").forEach(b => b.onclick = () => { theme = b.dataset.themeVal; set("theme", theme); applyPrefs(); });
   document.querySelectorAll("[data-font-val]").forEach(b => b.onclick = () => { fontKey = b.dataset.fontVal; set("fontKey", fontKey); applyPrefs(); });
-  document.querySelectorAll("[data-width-val]").forEach(b => b.onclick = () => { maxw = b.dataset.widthVal; set("maxw", maxw); applyPrefs(); });
+  document.querySelectorAll("[data-width-val]").forEach(b => b.onclick = () => { maxw = b.dataset.widthVal; set("widthKey", maxw); applyPrefs(); });
   document.querySelectorAll("[data-align-val]").forEach(b => b.onclick = () => { align = b.dataset.alignVal; set("align", align); applyPrefs(); });
   $("btnFsInc").onclick = () => { fs = Math.min(34, fs + 2); set("fs", fs); applyPrefs(); };
   $("btnFsDec").onclick = () => { fs = Math.max(14, fs - 2); set("fs", fs); applyPrefs(); };
