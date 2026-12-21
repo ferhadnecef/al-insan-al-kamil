@@ -37,7 +37,6 @@ html[data-theme="glass"] body{
 }
 button,input{font-family:inherit;color:inherit}
 
-/* Topbar matching reference: left = Settings + TOC, center = Title + Author, right = Bookmark + Search */
 .topbar{
   position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;
   padding:10px 12px;background:var(--sur);border-bottom:1px solid var(--line);
@@ -46,7 +45,6 @@ button,input{font-family:inherit;color:inherit}
 html[data-theme="glass"] .topbar,
 html[data-theme="glass"] .resume-card,
 html[data-theme="glass"] .settings-drawer,
-html[data-theme="glass"] .pager,
 html[data-theme="glass"] .sheet{
   backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
 }
@@ -61,10 +59,8 @@ html[data-theme="glass"] .sheet{
 .top-chap{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-auth{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 
-/* Main Content */
-.wrap{max-width:var(--maxw);margin:0 auto;padding:12px var(--pad) 96px;transition:padding .18s}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:12px var(--pad) 56px;transition:padding .18s}
 
-/* Resume Card right under topbar */
 .resume-card{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   background:var(--sur);border:1px solid var(--line);border-radius:20px;
@@ -81,13 +77,20 @@ html[data-theme="glass"] .sheet{
 }
 .cap-pill.green{background:var(--ac);border-color:var(--ac);color:#042016}
 
-/* Reader Flow */
 .bismillah{text-align:center;color:var(--ac);font-size:calc(var(--fs) * 1.15);font-weight:700;margin:4px 0 12px}
-.page-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.page-badge{font-size:12px;font-weight:700;color:var(--ac2);background:var(--ac-soft);padding:3px 11px;border-radius:99px}
+
 .reader-body{font-size:var(--fs);line-height:var(--lh);text-align:var(--align);text-justify:inter-word;font-family:var(--font)}
+.leaf{content-visibility:auto;contain-intrinsic-size:auto 420px;padding-bottom:8px}
+.page-sep{
+  display:flex;align-items:center;gap:10px;margin:22px 0 14px;color:var(--mut);font-size:12px;
+}
+.page-sep::before,.page-sep::after{content:"";flex:1;height:1px;background:var(--line)}
+.page-badge{
+  font-size:12px;font-weight:700;color:var(--ac2);background:var(--ac-soft);
+  padding:2px 11px;border-radius:99px;white-space:nowrap;
+}
 .reader-body h3.rub{
-  margin:14px 0 12px;text-align:center;color:var(--ink);font-size:calc(var(--fs) * 1.12);line-height:1.5;
+  margin:14px 0 12px;text-align:center;color:var(--ac2);font-size:calc(var(--fs) * 1.12);line-height:1.5;
 }
 .reader-body p.mt{margin:0 0 14px;text-align:var(--align);text-justify:inter-word}
 .bayt{
@@ -97,25 +100,24 @@ html[data-theme="glass"] .sheet{
 }
 .bayt span{flex:1 1 42%;min-width:160px}
 .fn-box{
-  margin:16px 0 8px;padding:12px 14px;border-radius:16px;
+  margin:14px 0 8px;padding:12px 14px;border-radius:16px;
   background:var(--ac-soft);border:1px solid rgba(16,185,129,.28);
 }
 .fn-title{font-weight:700;font-size:calc(var(--fs) * 0.85);color:var(--ac2);margin-bottom:6px}
 .fn-item{margin:4px 0;font-size:calc(var(--fs) * 0.90);line-height:1.8}
-.card-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
-
-/* Pager */
-.pager{
-  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:25;
-  display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:99px;
-  background:var(--sur);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35);
-  direction:ltr;
-}
-.pager-info{font-size:13px;font-weight:700;padding:0 10px;white-space:nowrap}
 
 mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3px}
 
-/* Backdrop & Side Settings Drawer matching screenshot 2 */
+/* Floating Back-to-top button only when scrolled down */
+.top-fab{
+  position:fixed;bottom:16px;left:16px;z-index:24;
+  width:42px;height:42px;border-radius:99px;border:1px solid var(--line);
+  background:var(--sur);color:var(--ac2);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  box-shadow:0 6px 18px rgba(0,0,0,.3);
+}
+.top-fab.show{opacity:1;pointer-events:auto}
+
 .backdrop{
   position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .22s;
 }
@@ -127,9 +129,7 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
   display:flex;flex-direction:column;direction:rtl;
 }
 .settings-drawer.open{transform:translateX(0)}
-.sd-head{
-  display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;direction:ltr;
-}
+.sd-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;direction:ltr}
 .sd-title{font-size:18px;font-weight:700;color:var(--ink)}
 .sd-body{flex:1;overflow-y:auto;padding:4px 16px 24px}
 .sd-section{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -137,7 +137,6 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
 .sd-row-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13px;color:var(--mut)}
 .sd-row-val{font-weight:700;color:var(--ink);direction:ltr}
 
-/* 3 theme pills with indicator dots */
 .theme-pills{display:flex;gap:8px}
 .theme-pill{
   flex:1;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--sur2);
@@ -150,7 +149,6 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
 .dot.amoled{background:#000}
 .dot.glass{background:radial-gradient(circle at 35% 35%,#34d399,#0d1714)}
 
-/* -A  24  +A */
 .fs-row{display:flex;align-items:center;gap:10px;direction:ltr}
 .fs-btn{
   flex:1;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--sur2);
@@ -158,20 +156,14 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
 }
 .fs-num{width:44px;text-align:center;font-weight:700;font-size:16px}
 
-/* Segmented capsule bar */
-.seg-bar{
-  display:flex;padding:3px;border-radius:99px;background:var(--sur2);border:1px solid var(--line);
-}
+.seg-bar{display:flex;padding:3px;border-radius:99px;background:var(--sur2);border:1px solid var(--line)}
 .seg-btn{
   flex:1;height:36px;border-radius:99px;border:none;background:transparent;
   color:var(--mut);font-size:13px;font-weight:700;cursor:pointer;
 }
 .seg-btn.active{background:var(--bg);color:var(--ink)}
-
-/* Slider */
 .range-slider{width:100%;accent-color:var(--ac);height:6px;cursor:pointer}
 
-/* Toggle row */
 .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .toggle-title{font-size:14px;font-weight:700;color:var(--ink)}
 .toggle-sub{font-size:12px;color:var(--mut);margin-top:2px}
@@ -192,7 +184,6 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
   text-decoration:none;font-weight:700;font-size:13px;margin-top:10px;
 }
 
-/* Bottom/Full Sheets for Search, TOC, History */
 .sheet{
   position:fixed;inset:0;z-index:55;background:var(--bg);transform:translateY(100%);
   transition:transform .26s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;
@@ -224,7 +215,7 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
 .toc-item .t-pg{font-size:13px;color:var(--ac2);font-weight:700;white-space:nowrap}
 
 .selbar{
-  position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:35;
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:35;
   display:flex;gap:6px;padding:5px 8px;border-radius:99px;background:var(--sur);
   border:1px solid var(--ac);box-shadow:0 8px 24px rgba(0,0,0,.36);
 }
@@ -240,7 +231,6 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
 <body>
 
 <header class="topbar">
-  <!-- Left: Settings & TOC -->
   <button class="icon-btn" id="btnSettings" aria-label="الإعدادات">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
   </button>
@@ -248,13 +238,11 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
     <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="6" y1="10" x2="18" y2="10"/><line x1="4" y1="14" x2="20" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
   </button>
 
-  <!-- Center: Chapter Title + Author -->
   <div class="top-center">
     <div class="top-chap" id="topTitle">الإنسان الكامل</div>
     <div class="top-auth">الشيخ عبد الكريم الجيلي</div>
   </div>
 
-  <!-- Right: Bookmark & Search -->
   <button class="icon-btn" id="btnBookmarkPage" aria-label="حفظ">
     <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
   </button>
@@ -264,7 +252,6 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
 </header>
 
 <main class="wrap">
-  <!-- Resume Card right under header -->
   <section class="resume-card">
     <div class="resume-info">
       <div class="resume-kicker">
@@ -280,24 +267,10 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
   </section>
 
   <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-
-  <div class="page-meta">
-    <span class="page-badge" id="pageBadge">ص 1</span>
-  </div>
-
   <article class="reader-body" id="readerBody"></article>
-
-  <div class="card-foot">
-    <button class="cap-pill" id="btnCopyPage">نسخ الصفحة مع المصدر</button>
-    <button class="cap-pill" id="btnSharePage">مشاركة مع المصدر</button>
-  </div>
 </main>
 
-<div class="pager">
-  <button class="icon-btn" id="btnNext" aria-label="التالي">◀</button>
-  <span class="pager-info" id="pagerInfo">1 / 272</span>
-  <button class="icon-btn" id="btnPrev" aria-label="السابق">▶</button>
-</div>
+<button class="top-fab" id="btnTop" aria-label="أعلى">↑</button>
 
 <div class="selbar" id="selbar" hidden>
   <button class="cap-pill green" id="btnSelCopy">نسخ مع المصدر</button>
@@ -306,7 +279,6 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
 <div class="toast" id="toast"></div>
 <div class="backdrop" id="backdrop"></div>
 
-<!-- Side Settings Drawer matching screenshot 2 (no subtitle, no extra theme label) -->
 <aside class="settings-drawer" id="settingsDrawer" aria-hidden="true">
   <div class="sd-head">
     <button class="icon-btn" id="btnCloseSettings" aria-label="إغلاق">✕</button>
@@ -374,7 +346,6 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
   </div>
 </aside>
 
-<!-- Search Sheet -->
 <section class="sheet" id="searchSheet" aria-hidden="true">
   <div class="sheet-head">
     <button class="icon-btn" data-close="searchSheet">✕</button>
@@ -391,7 +362,6 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
   </div>
 </section>
 
-<!-- TOC Sheet -->
 <section class="sheet" id="tocSheet" aria-hidden="true">
   <div class="sheet-head">
     <button class="icon-btn" data-close="tocSheet">✕</button>
@@ -406,7 +376,6 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
   </div>
 </section>
 
-<!-- Bookmarks & History Sheet -->
 <section class="sheet" id="histSheet" aria-hidden="true">
   <div class="sheet-head">
     <button class="icon-btn" data-close="histSheet">✕</button>
@@ -428,6 +397,11 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
     system: 'system-ui,-apple-system,sans-serif',
     simple: 'sans-serif'
   };
+  const WIDTH_MAP = {
+    narrow: { maxw: "540px", pad: "32px" },
+    normal: { maxw: "760px", pad: "16px" },
+    wide: { maxw: "100%", pad: "6px" }
+  };
 
   const get = (k, d) => { try{ const v = localStorage.getItem("ik_" + k); return v !== null ? JSON.parse(v) : d; }catch(e){ return d; } };
   const set = (k, v) => { try{ localStorage.setItem("ik_" + k, JSON.stringify(v)); }catch(e){} };
@@ -440,15 +414,10 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
   let align = get("align", "justify");
   let lh = get("lh", 1.95);
   let maxw = get("widthKey", "normal");
-  if(!["narrow","normal","wide"].includes(maxw)) maxw = "normal";
-  const WIDTH_MAP = {
-    narrow: { maxw: "540px", pad: "32px" },
-    normal: { maxw: "760px", pad: "16px" },
-    wide: { maxw: "100%", pad: "6px" }
-  };
+  if(!WIDTH_MAP[maxw]) maxw = "normal";
   let showTashkeel = get("tashkeel", true);
   let bookmarks = get("bookmarks", []);
-  let lastRead = get("lastRead", { p: 0, label: pages[0] ? pages[0].label : "ص 1", title: "الإنسان الكامل" });
+  let lastRead = get("lastRead", { p: 0, label: pages[0] ? pages[0].label : "ص 1", title: "الإنسان الكامل", y: 0 });
   let navStack = [];
 
   function showToast(msg){
@@ -514,86 +483,112 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
     return title;
   }
 
-  function renderPage(idx, hlQuery, pushStack){
-    if(idx < 0 || idx >= pages.length) return;
-    if(pushStack && idx !== curPage) navStack.push(curPage);
-    curPage = idx;
+  function renderAll(hlPageIdx, hlQuery){
     activeHighlight = hlQuery || "";
-    set("page", curPage);
-    const pg = pages[curPage];
-    const chapTitle = currentChapterTitle(curPage);
-    lastRead = { p: curPage, label: pg.label, title: chapTitle };
-    set("lastRead", lastRead);
-    $("resumeLabel").textContent = chapTitle + " · " + pg.label;
-    $("topTitle").textContent = chapTitle;
-    $("pageBadge").textContent = pg.label;
-    $("pagerInfo").textContent = (curPage + 1) + " / " + pages.length;
+    const parts = [];
+    for(let i = 0; i < pages.length; i++){
+      const pg = pages[i];
+      const q = (hlQuery && (hlPageIdx === undefined || hlPageIdx === i)) ? hlQuery : "";
+      let s = '<section class="leaf" id="leaf_' + i + '" data-p="' + i + '">';
+      s += '<div class="page-sep"><span class="page-badge">' + escHtml(pg.label) + '</span></div>';
+      for(const b of pg.blocks){
+        if(b.t === "h"){
+          s += '<h3 class="rub">' + formatDisplayText(b.x, q) + '</h3>';
+        } else if(b.t === "p"){
+          s += '<p class="mt">' + formatDisplayText(b.x, q) + '</p>';
+        } else if(b.t === "b"){
+          s += '<div class="bayt"><span>' + formatDisplayText(b.a, q) + '</span>' +
+               (b.b ? '<span>' + formatDisplayText(b.b, q) + '</span>' : '') + '</div>';
+        } else if(b.t === "fn"){
+          s += '<div class="fn-box"><div class="fn-title">الحواشي</div>';
+          for(const n of b.items){
+            s += '<div class="fn-item">' + formatDisplayText(n, q) + '</div>';
+          }
+          s += '</div>';
+        }
+      }
+      s += '</section>';
+      parts.push(s);
+    }
+    $("readerBody").innerHTML = parts.join("");
+    updateHeaderForPage(curPage);
+  }
 
+  function updateHeaderForPage(idx){
+    if(idx < 0 || idx >= pages.length) return;
+    curPage = idx;
+    const pg = pages[idx];
+    const chapTitle = currentChapterTitle(idx);
+    $("topTitle").textContent = chapTitle;
     const isBm = bookmarks.some(b => b.p === curPage);
     $("btnBookmarkPage").style.borderColor = isBm ? "var(--ac)" : "";
     $("btnBookmarkPage").style.color = isBm ? "var(--ac)" : "";
+  }
 
-    let html = "";
-    for(const b of pg.blocks){
-      if(b.t === "h"){
-        html += '<h3 class="rub">' + formatDisplayText(b.x, activeHighlight) + '</h3>';
-      } else if(b.t === "p"){
-        html += '<p class="mt">' + formatDisplayText(b.x, activeHighlight) + '</p>';
-      } else if(b.t === "b"){
-        html += '<div class="bayt"><span>' + formatDisplayText(b.a, activeHighlight) + '</span>' +
-                (b.b ? '<span>' + formatDisplayText(b.b, activeHighlight) + '</span>' : '') + '</div>';
-      } else if(b.t === "fn"){
-        html += '<div class="fn-box"><div class="fn-title">الحواشي</div>';
-        for(const n of b.items){
-          html += '<div class="fn-item">' + formatDisplayText(n, activeHighlight) + '</div>';
+  function jumpToPage(idx, hlQuery, pushStack){
+    if(idx < 0 || idx >= pages.length) return;
+    if(pushStack) navStack.push({ p: curPage, y: window.scrollY || 0 });
+    if(hlQuery){
+      renderAll(idx, hlQuery);
+    } else if(activeHighlight){
+      renderAll(undefined, "");
+    }
+    const el = $("leaf_" + idx);
+    if(el){
+      const mark = hlQuery ? el.querySelector("mark.qhl") : null;
+      const target = mark || el;
+      target.scrollIntoView({ behavior: "auto", block: mark ? "center" : "start" });
+      if(!mark) window.scrollBy(0, -68);
+    }
+    updateHeaderForPage(idx);
+    saveProgress(idx);
+  }
+
+  function saveProgress(idx){
+    const pg = pages[idx];
+    if(!pg) return;
+    const chapTitle = currentChapterTitle(idx);
+    lastRead = { p: idx, label: pg.label, title: chapTitle, y: window.scrollY || 0 };
+    set("page", idx);
+    set("lastRead", lastRead);
+    $("resumeLabel").textContent = chapTitle + " · " + pg.label;
+  }
+
+  let scrollTimer = null;
+  window.addEventListener("scroll", () => {
+    $("btnTop").classList.toggle("show", (window.scrollY || 0) > 420);
+    if(scrollTimer) return;
+    scrollTimer = setTimeout(() => {
+      scrollTimer = null;
+      const leaves = document.querySelectorAll(".leaf");
+      const mid = 110;
+      let found = curPage;
+      for(let i = 0; i < leaves.length; i++){
+        const r = leaves[i].getBoundingClientRect();
+        if(r.bottom > mid){
+          found = i;
+          break;
         }
-        html += '</div>';
       }
-    }
-    $("readerBody").innerHTML = html || '<p class="mt" style="color:var(--mut)">—</p>';
-    if(activeHighlight){
-      const mark = $("readerBody").querySelector("mark.qhl");
-      if(mark) setTimeout(() => mark.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
-    } else {
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }
-  }
+      if(found !== curPage) updateHeaderForPage(found);
+      saveProgress(found);
+    }, 180);
+  }, { passive: true });
 
-  function openSettings(){
-    closeSheets();
-    $("backdrop").classList.add("open");
-    $("settingsDrawer").classList.add("open");
-    $("settingsDrawer").setAttribute("aria-hidden","false");
-  }
-  function closeSettings(){
-    const was = $("settingsDrawer").classList.contains("open");
-    $("settingsDrawer").classList.remove("open");
-    $("settingsDrawer").setAttribute("aria-hidden","true");
-    $("backdrop").classList.remove("open");
-    return was;
-  }
-  function openSheet(id){
-    closeSettings();
-    document.querySelectorAll(".sheet.open").forEach(s => { s.classList.remove("open"); s.setAttribute("aria-hidden","true"); });
-    const el = $(id);
-    el.classList.add("open");
-    el.setAttribute("aria-hidden","false");
-  }
-  function closeSheets(){
-    let closed = false;
-    document.querySelectorAll(".sheet.open").forEach(s => { s.classList.remove("open"); s.setAttribute("aria-hidden","true"); closed = true; });
-    return closed;
-  }
+  function openSettings(){ closeSheets(); $("backdrop").classList.add("open"); $("settingsDrawer").classList.add("open"); $("settingsDrawer").setAttribute("aria-hidden","false"); }
+  function closeSettings(){ const was = $("settingsDrawer").classList.contains("open"); $("settingsDrawer").classList.remove("open"); $("settingsDrawer").setAttribute("aria-hidden","true"); $("backdrop").classList.remove("open"); return was; }
+  function openSheet(id){ closeSettings(); document.querySelectorAll(".sheet.open").forEach(s => { s.classList.remove("open"); s.setAttribute("aria-hidden","true"); }); const el = $(id); el.classList.add("open"); el.setAttribute("aria-hidden","false"); }
+  function closeSheets(){ let closed = false; document.querySelectorAll(".sheet.open").forEach(s => { s.classList.remove("open"); s.setAttribute("aria-hidden","true"); closed = true; }); return closed; }
 
   function copyWithSource(text){
-    const pg = pages[curPage];
+    const pg = pages[curPage] || { label: "" };
     const full = text.trim() + "\n\n[" + SOURCE_PREFIX + "، " + pg.label + "]";
     if(window.UrwaBridge && window.UrwaBridge.copy) window.UrwaBridge.copy(full);
     else if(navigator.clipboard) navigator.clipboard.writeText(full).catch(() => {});
     showToast("تم النسخ مع المصدر");
   }
   function shareWithSource(text){
-    const pg = pages[curPage];
+    const pg = pages[curPage] || { label: "" };
     const full = text.trim() + "\n\n[" + SOURCE_PREFIX + "، " + pg.label + "]";
     if(window.UrwaBridge && window.UrwaBridge.share) window.UrwaBridge.share(full);
     else if(navigator.share) navigator.share({ text: full }).catch(() => {});
@@ -664,9 +659,8 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
   $("btnSearch").onclick = () => { openSheet("searchSheet"); setTimeout(() => $("searchInput").focus(), 180); };
   $("btnToc").onclick = () => { renderToc($("tocFilter").value); openSheet("tocSheet"); };
   $("btnHist").onclick = () => { renderHist(); openSheet("histSheet"); };
-  $("btnContinue").onclick = () => { if(lastRead) renderPage(lastRead.p, "", true); };
-  $("btnPrev").onclick = () => renderPage(curPage - 1, "", true);
-  $("btnNext").onclick = () => renderPage(curPage + 1, "", true);
+  $("btnContinue").onclick = () => { if(lastRead) jumpToPage(lastRead.p, "", true); };
+  $("btnTop").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
   document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => closeSheets());
 
   $("btnBookmarkPage").onclick = () => {
@@ -678,7 +672,7 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
       showToast("تم حفظ الصفحة");
     }
     set("bookmarks", bookmarks);
-    renderPage(curPage, activeHighlight, false);
+    updateHeaderForPage(curPage);
   };
 
   $("btnClearHist").onclick = () => {
@@ -694,14 +688,14 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
     const delBtn = e.target.closest("[data-del]");
     if(delBtn){ const p = Number(delBtn.dataset.del); bookmarks = bookmarks.filter(b => b.p !== p); set("bookmarks", bookmarks); renderHist(); return; }
     const card = e.target.closest("[data-page]");
-    if(card){ closeSheets(); renderPage(Number(card.dataset.page), "", true); }
+    if(card){ closeSheets(); jumpToPage(Number(card.dataset.page), "", true); }
   };
 
   $("tocFilter").oninput = e => renderToc(e.target.value);
-  $("tocList").onclick = e => { const item = e.target.closest("[data-page]"); if(item){ closeSheets(); renderPage(Number(item.dataset.page), "", true); } };
+  $("tocList").onclick = e => { const item = e.target.closest("[data-page]"); if(item){ closeSheets(); jumpToPage(Number(item.dataset.page), "", true); } };
   $("btnDoSearch").onclick = doSearch;
   $("searchInput").onkeydown = e => { if(e.key === "Enter") doSearch(); };
-  $("searchResults").onclick = e => { const card = e.target.closest("[data-page]"); if(card){ closeSheets(); renderPage(Number(card.dataset.page), card.dataset.q || "", true); } };
+  $("searchResults").onclick = e => { const card = e.target.closest("[data-page]"); if(card){ closeSheets(); jumpToPage(Number(card.dataset.page), card.dataset.q || "", true); } };
 
   document.querySelectorAll("[data-theme-val]").forEach(b => b.onclick = () => { theme = b.dataset.themeVal; set("theme", theme); applyPrefs(); });
   document.querySelectorAll("[data-font-val]").forEach(b => b.onclick = () => { fontKey = b.dataset.fontVal; set("fontKey", fontKey); applyPrefs(); });
@@ -710,10 +704,7 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
   $("btnFsInc").onclick = () => { fs = Math.min(34, fs + 2); set("fs", fs); applyPrefs(); };
   $("btnFsDec").onclick = () => { fs = Math.max(14, fs - 2); set("fs", fs); applyPrefs(); };
   $("lhRange").oninput = e => { lh = Number(e.target.value); set("lh", lh); applyPrefs(); };
-  $("tashkeelToggle").onclick = () => { showTashkeel = !showTashkeel; set("tashkeel", showTashkeel); applyPrefs(); renderPage(curPage, activeHighlight, false); };
-
-  $("btnCopyPage").onclick = () => copyWithSource($("readerBody").innerText);
-  $("btnSharePage").onclick = () => shareWithSource($("readerBody").innerText);
+  $("tashkeelToggle").onclick = () => { showTashkeel = !showTashkeel; set("tashkeel", showTashkeel); applyPrefs(); renderAll(undefined, activeHighlight); };
 
   document.addEventListener("selectionchange", () => {
     const sel = window.getSelection();
@@ -726,13 +717,25 @@ mark.qhl{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:0 3p
   window.appGoBack = function(){
     if(closeSettings()) return true;
     if(closeSheets()) return true;
-    if(activeHighlight){ renderPage(curPage, "", false); openSheet("searchSheet"); return true; }
-    if(navStack.length > 0){ renderPage(navStack.pop(), "", false); return true; }
+    if(activeHighlight){
+      renderAll(undefined, "");
+      openSheet("searchSheet");
+      return true;
+    }
+    if(navStack.length > 0){
+      const prev = navStack.pop();
+      window.scrollTo({ top: prev.y || 0, behavior: "auto" });
+      updateHeaderForPage(prev.p);
+      return true;
+    }
     return false;
   };
 
   applyPrefs();
-  renderPage(curPage, "", false);
+  renderAll();
+  if(lastRead){
+    $("resumeLabel").textContent = (lastRead.title || "الإنسان الكامل") + " · " + (lastRead.label || "ص 1");
+  }
 })();
 </script>
 </body>
