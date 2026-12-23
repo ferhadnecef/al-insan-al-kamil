@@ -1,11 +1,15 @@
 <div align="center">
   <sub>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</sub><br>
   <sub>اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ</sub>
-</div>
 
 # الإنسان الكامل في معرفة الأواخر والأوائل
 
-تطبيق أندرويد خفيف وسريع لقراءة كتاب **الإنسان الكامل في معرفة الأواخر والأوائل** للشيخ عبد الكريم بن إبراهيم الجيلي (ت ٨٠٥ هـ) — نسخة نظيفة بدون إعلانات أو تتبع.
+[![Download APK](https://img.shields.io/badge/Download-APK-10b981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ferhadnecef/al-insan-al-kamil/releases/latest)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
+
+</div>
+
+تطبيق أندرويد خفيف وسريع لقراءة كتاب **الإنسان الكامل في معرفة الأواخر والأوائل** للشيخ عبد الكريم بن إبراهيم الجيلي (ت ٨٠٥ هـ) — نسخة نظيفة بالكامل دون اتصال بالإنترنت وبدون إعلانات أو تتبع.
 
 ## المميزات
 - **ثلاثة مظاهر:** تلقائي (Auto)، أسود نقي (AMOLED)، وزجاجي (Liquid Glass).
